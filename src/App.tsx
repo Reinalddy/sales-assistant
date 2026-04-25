@@ -45,11 +45,14 @@ const AppRoutes: React.FC = () => {
         path="/admin/register"
         element={<ProtectedRoute allowedRole="admin"><AdminRegister /></ProtectedRoute>}
       />
-      <Route
-        path="/admin/marketing-list"
-        element={<ProtectedRoute allowedRole="admin"><AdminDashboard /></ProtectedRoute>}
+      <Route 
+        path="/admin/marketing-list" 
+        element={<ProtectedRoute allowedRole="admin"><AdminDashboard /></ProtectedRoute>} 
       />
-
+      <Route 
+        path="/admin/customers" 
+        element={<ProtectedRoute allowedRole="admin"><AdminDashboard /></ProtectedRoute>} 
+      />
       {/* Marketing Routes */}
       <Route
         path="/marketing/dashboard"
