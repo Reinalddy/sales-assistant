@@ -6,11 +6,16 @@ import {
   Users, 
   ClipboardList, 
   LogOut,
-  UserCircle
+  UserCircle,
+  X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const Sidebar: React.FC = () => {
+interface SidebarProps {
+  onClose?: () => void;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
   const { user, logout } = useAuth();
 
   const adminLinks = [
@@ -28,19 +33,28 @@ const Sidebar: React.FC = () => {
   const links = user?.role === 'admin' ? adminLinks : marketingLinks;
 
   return (
-    <div className="flex flex-col h-full bg-white border-r border-gray-200 w-64 fixed left-0 top-0">
-      <div className="p-6">
+    <div className="flex flex-col h-full bg-white border-r border-gray-200 w-64">
+      <div className="p-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold text-primary flex items-center gap-2">
           <ClipboardList className="text-primary" />
           Sales Assistant
         </h1>
+        {onClose && (
+          <button 
+            onClick={onClose}
+            className="lg:hidden p-2 hover:bg-gray-100 rounded-lg text-gray-500"
+          >
+            <X size={20} />
+          </button>
+        )}
       </div>
       
-      <nav className="flex-1 px-4 space-y-2 mt-4">
+      <nav className="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
         {links.map((link) => (
           <NavLink
             key={link.to}
             to={link.to}
+            onClick={onClose}
             className={({ isActive }) =>
               `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive 
@@ -58,6 +72,7 @@ const Sidebar: React.FC = () => {
       <div className="p-4 border-t border-gray-100">
         <NavLink
           to="/profile"
+          onClick={onClose}
           className={({ isActive }) =>
             `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors mb-2 ${
               isActive ? 'bg-gray-100 text-primary' : 'text-gray-600 hover:bg-gray-100'
@@ -68,7 +83,10 @@ const Sidebar: React.FC = () => {
           <span className="font-medium">Profile</span>
         </NavLink>
         <button
-          onClick={logout}
+          onClick={() => {
+            logout();
+            if (onClose) onClose();
+          }}
           className="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors w-full text-left"
         >
           <LogOut size={20} />
