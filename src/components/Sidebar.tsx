@@ -1,0 +1,82 @@
+import React from 'react';
+import { NavLink } from 'react-router';
+import { 
+  LayoutDashboard, 
+  UserPlus, 
+  Users, 
+  ClipboardList, 
+  LogOut,
+  UserCircle
+} from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+
+const Sidebar: React.FC = () => {
+  const { user, logout } = useAuth();
+
+  const adminLinks = [
+    { to: '/admin/dashboard', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
+    { to: '/admin/register', icon: <UserPlus size={20} />, label: 'Register Marketing' },
+    { to: '/admin/marketing-list', icon: <Users size={20} />, label: 'Marketing List' },
+  ];
+
+  const marketingLinks = [
+    { to: '/marketing/dashboard', icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
+    { to: '/marketing/add-lead', icon: <ClipboardList size={20} />, label: 'Input Lead' },
+    { to: '/marketing/leads', icon: <ClipboardList size={20} />, label: 'My Leads' },
+  ];
+
+  const links = user?.role === 'admin' ? adminLinks : marketingLinks;
+
+  return (
+    <div className="flex flex-col h-full bg-white border-r border-gray-200 w-64 fixed left-0 top-0">
+      <div className="p-6">
+        <h1 className="text-2xl font-bold text-primary flex items-center gap-2">
+          <ClipboardList className="text-primary" />
+          Sales Assistant
+        </h1>
+      </div>
+      
+      <nav className="flex-1 px-4 space-y-2 mt-4">
+        {links.map((link) => (
+          <NavLink
+            key={link.to}
+            to={link.to}
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                isActive 
+                  ? 'bg-primary text-white shadow-md' 
+                  : 'text-gray-600 hover:bg-gray-100'
+              }`
+            }
+          >
+            {link.icon}
+            <span className="font-medium">{link.label}</span>
+          </NavLink>
+        ))}
+      </nav>
+
+      <div className="p-4 border-t border-gray-100">
+        <NavLink
+          to="/profile"
+          className={({ isActive }) =>
+            `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors mb-2 ${
+              isActive ? 'bg-gray-100 text-primary' : 'text-gray-600 hover:bg-gray-100'
+            }`
+          }
+        >
+          <UserCircle size={20} />
+          <span className="font-medium">Profile</span>
+        </NavLink>
+        <button
+          onClick={logout}
+          className="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition-colors w-full text-left"
+        >
+          <LogOut size={20} />
+          <span className="font-medium">Logout</span>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Sidebar;
